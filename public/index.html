@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A secure AI chatbot powered by Groq." />
+    <title>Groqly AI Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="auth-view" class="auth-shell">
+        <div class="brand-panel">
+          <div class="brand-mark">G</div>
+          <p class="eyebrow">AI assistant</p>
+          <h1>Think faster.<br />Create more.</h1>
+          <p class="brand-copy">A focused workspace for questions, ideas, writing, and everyday problem-solving.</p>
+          <div class="feature-row"><span>✦</span> Fast responses powered by Groq</div>
+        </div>
+
+        <div class="auth-panel">
+          <div class="auth-card">
+            <div class="mobile-brand"><span class="brand-mark">G</span> Groqly</div>
+            <div class="tab-list" role="tablist">
+              <button class="tab active" data-tab="login" type="button">Log in</button>
+              <button class="tab" data-tab="signup" type="button">Sign up</button>
+            </div>
+
+            <form id="auth-form">
+              <div id="name-field" class="field hidden">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" minlength="2" placeholder="Alex Morgan" />
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters" />
+              </div>
+              <p id="auth-error" class="error" role="alert"></p>
+              <button id="auth-submit" class="primary-button" type="submit">
+                <span>Log in</span><span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <p id="auth-note" class="auth-note">New here? <button id="switch-auth" type="button">Create an account</button></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="chat-view" class="chat-shell hidden">
+        <aside class="sidebar">
+          <div class="sidebar-brand"><span class="brand-mark">G</span><span>Groqly</span></div>
+          <button id="new-chat" class="new-chat" type="button"><span>＋</span> New conversation</button>
+          <div class="sidebar-spacer"></div>
+          <div class="account">
+            <div id="avatar" class="avatar">A</div>
+            <div class="account-text"><strong id="account-name">Account</strong><span id="account-email"></span></div>
+            <button id="logout" class="icon-button" type="button" title="Log out" aria-label="Log out">↗</button>
+          </div>
+        </aside>
+
+        <div class="chat-main">
+          <header class="chat-header">
+            <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Open menu">☰</button>
+            <div><strong>Groqly AI</strong><span><i></i> Online</span></div>
+          </header>
+
+          <div id="messages" class="messages">
+            <div class="empty-state">
+              <div class="empty-icon">✦</div>
+              <h2>How can I help you today?</h2>
+              <p>Ask a question, brainstorm an idea, or start with a suggestion.</p>
+              <div class="suggestions">
+                <button type="button" data-prompt="Explain quantum computing in simple terms">Explain a complex topic</button>
+                <button type="button" data-prompt="Help me plan a productive day">Plan my day</button>
+                <button type="button" data-prompt="Write a creative short story about a city in the clouds">Spark my creativity</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <form id="chat-form" class="composer">
+              <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Message Groqly..." aria-label="Message"></textarea>
+              <button id="send-button" type="submit" aria-label="Send message">↑</button>
+            </form>
+            <p>Groqly can make mistakes. Check important information.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
